@@ -1,5 +1,4 @@
 % STEP5_PN_RD  Before/after RD maps with phase noise.
-addpath('params'); addpath('impairments'); rng(1);
 p = radar_params();
 %% Impairment function
 function y = imp_phase_noise(x, sigma)
