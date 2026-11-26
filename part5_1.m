@@ -1,15 +1,8 @@
 % STEP5_PN_RD  Before/after RD maps with phase noise.
 p = radar_params();
-%% Impairment function
-function y = imp_phase_noise(x, sigma)
-% Random-walk phase noise along fast time. sigma [rad/sample]; 0 = off.
-phi = cumsum(sigma*randn(size(x,1), size(x,2)), 1);   % Ns x Nc, new walk per chirp
-y = x .* exp(1j*phi);          % same LO noise on all antennas (implicit expansion)
-end
-
 n = (0:p.Ns-1).';  m = (0:p.Nc-1);
 T = [40   5   1;          % strong: 40 m, +5 m/s
-    46 -10  1e-1];       % weak: 6 m further, different speed, -60 dB
+    46 -10  1e-2];       % weak: 6 m further, different speed, -40 dB
 x = zeros(p.Ns, p.Nc);
 for t = 1:size(T,1)
     fb = 2*p.S*T(t,1)/p.c;  fD = 2*T(t,2)/p.lambda;
