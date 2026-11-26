@@ -19,7 +19,7 @@ p.Nc = 128;               % Chirps per frame
 p.Nrx = 4;                % Number of receivers
 
 % Physical constants
-p.c = 3e8;                % Speed of light
+p.c = 299792458;                % Speed of light
 p.lambda = p.c/p.fc;      % Wavelength
 p.d = p.lambda/2;         % RX antenna spacing
 
