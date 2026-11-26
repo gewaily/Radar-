@@ -6,7 +6,7 @@ T = [40   5   1;          % strong: 40 m, +5 m/s
 x = zeros(p.Ns, p.Nc);
 for t = 1:size(T,1)
     fb = 2*p.S*T(t,1)/p.c;  fD = 2*T(t,2)/p.lambda;
-    x = x + T(t,3)*exp(1j*2*pi*(fb*n/p.fs + fD*m*p.Tc));
+    x = x + T(t,3)*exp(1j*2*pi*((fb+fD)*n/p.fs + fD*m*p.Tc));
 end
 
 rd = @(z) fftshift(fft(fft(z.*hann(p.Ns),[],1).*hann(p.Nc).',[],2),2);
