@@ -1,5 +1,5 @@
 
-function measured_Pfa = validate_cfar_pfa(p, noise_power, window_r, window_d, NFFT_r, NFFT_d, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps)
+function measured_Pfa = Detector_noiseonly_pfa(p, noise_power, window_r, window_d, NFFT_r, NFFT_d, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps)
 
 totalFalseAlarms = 0;
 
@@ -20,8 +20,8 @@ for k = 1:numMaps
     % Generate independent complex Gaussian noise
     noise_test = sqrt(noise_power/2) * (randn(p.Ns,p.Nc) + 1j*randn(p.Ns,p.Nc));
 
-    % Apply windowing
-    noise_windowed = noise_test .* (window_r * window_d);
+    window = window_r.*window_d;
+    noise_windowed = noise_test .* window;
 
     % Range FFT
     noise_range_fft = fft(noise_windowed,NFFT_r,1);

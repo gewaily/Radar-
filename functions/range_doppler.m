@@ -23,8 +23,7 @@ X_doppler = fftshift(X_doppler,2);
 
 % Create Range and Velocity Axes
 
-range_axis = (0:p.Ns-1).' * ...
-    p.fs/p.Ns * p.c/(2*p.S);
+range_axis = (0:p.Ns-1).' * p.fs/p.Ns * p.c/(2*p.S);
 
 fd_axis = (-p.Nc/2:p.Nc/2-1)/(p.Nc*p.Tc);
 
