@@ -36,7 +36,9 @@ A1 = imp_adc(A1, n_bits, v_fs);
 A1 = imp_interference(A1, sir_db, S_int, df0);
 [RD, RD_dB, range_axis, velocity_axis, X_doppler]  = range_doppler(A1);
 plot_rd(RD_dB, range_axis, velocity_axis);
-detections = cfar_ca_2d(RD, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha);
+RD_power = RD.^2;
+
+detections = cfar_ca_2d(RD_power, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha);
 
 figure;
 
@@ -56,7 +58,8 @@ hold on;
 plot(col,row,'ro','MarkerSize',5);
 
 for i=1:size(T,1)
-[ noise_RD, SNR_RD_dB] = process_signal_noise(X, noise, hann(p.Nc).', hann(p.Ns), 1024, 256, range_axis, velocity_axis, T(i,1), T(i,2),RD);
-measured_Pfa = Detector_noiseonly_pfa(p, noise_RD, hann(p.Nc).', hann(p.Ns), 1024, 256, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps)
+    [ noise_RD, SNR_RD_dB] = process_signal_noise(X, noise, hann(p.Nc).', hann(p.Ns), 1024, 256, range_axis, velocity_axis, T(i,1), T(i,2),RD);
+   
 end
-[G_ideal_dB, Gr, Gd, G_total_dB] = fft_gain(hann(p.Nc).', hann(p.Ns));
+[G_ideal_dB, Gr, Gd, G_total_dB] = fft_gain(hann(p.Nc).', hann(p.Ns)); 
+measured_Pfa = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps)
