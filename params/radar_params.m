@@ -7,7 +7,7 @@ function p = radar_params()
 p.fc = 77e9;              % Carrier frequency
 p.B = 300e6;              % Chirp bandwidth
 p.Tr = 40e-6;             % Chirp duration
-p.Tc = p.Tr;              % Chirp repetition interval
+p.Tc = 50e-6;              % Chirp repetition interval
 p.S = p.B/p.Tr;           % Chirp slope
 
 % ADC parameters
