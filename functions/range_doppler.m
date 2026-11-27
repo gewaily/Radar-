@@ -1,5 +1,6 @@
 %function takes the cube and generates a range-doppler mab RD_dB 
-function [RD_dB, range_axis, velocity_axis, X_doppler] = range_doppler(x, p)
+function [RD, RD_dB, range_axis, velocity_axis, X_doppler] = range_doppler(x)
+p = radar_params();
 lambda = p.c / p.fc;
 wr = hann(p.Ns);
 wd = hann(p.Nc).';

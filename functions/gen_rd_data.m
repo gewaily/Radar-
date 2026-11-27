@@ -1,6 +1,6 @@
 %function takes one row for each target & returns a Ns x Nc x Nrx cube 
 % target = [range(m) speed(m/s) angle(degrees)]
-function x=gen_rd_data(targets)
+function [x ,antenna1 ,antenna2 ,antenna3 ,antenna4]=gen_rd_data(targets,A)
 p = radar_params();
 %cube
 x = zeros(p.Ns, p.Nc, p.Nrx);
@@ -22,6 +22,10 @@ for index = 1:size(targets,1)
 
     %Phase due to all the effects
     phase = 2*pi*fb*fast/p.fs + 2*pi*fd*slow*p.Tc + delta_w;                        % this target's Nc x Ns phase
-    x = x + 1 * exp(1j*phase);          
+    x = x + A(index)* exp(1j*phase);          
 end
+antenna1 = x(:,:,1);
+antenna2 = x(:,:,2);
+antenna3 = x(:,:,3);
+antenna4 = x(:,:,4);
 end
