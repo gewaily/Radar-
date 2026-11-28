@@ -26,34 +26,8 @@ else
 
     spec_dB = 20*log10(abs(spec) ./ max(abs(spec), [], 2) + eps);
 end
-
-range_thresh = 0.5; % meters
-vel_thresh   = 0.5; % m/s
-
-unique_dets = []; % Stores the filtered [Range, Velocity, Angle]
-
-for i = 1:size(dets, 1)
-    r = dets(i, 1);
-    v = dets(i, 2);
-    a = dets(i, 3);
-
-    is_duplicate = false;
-
-    
-    if ~isempty(unique_dets)
-        range_diff = abs(unique_dets(:, 1) - r);
-        vel_diff   = abs(unique_dets(:, 2) - v);
-
-        if any(range_diff < range_thresh & vel_diff < vel_thresh)
-            is_duplicate = true;
-        end
-    end
-
-    if ~is_duplicate
-        unique_dets = [unique_dets; r, v, a];
-        fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg\n', ...
-            size(unique_dets, 1), r, v, a);
-    end
+for i =1:size(dets,1)
+    fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg\n',i,dets(i,1) ,dets(i,2), dets(i,3))
 end
 %% Match each true target to a detection, plot its angle spectrum, print true vs estimated
 Rmax  = p.fs*p.c/(2*p.S);                    % range wraps at Rmax
@@ -86,9 +60,6 @@ ylabel('Magnitude (dB)');
 title('Angle Estimation');
 if ~isempty(names)
     legend(names);
-end
-xlim([-90 90]);
-ylim([-40 5]);
 end
 xlim([-90 90]);
 ylim([-40 5]);
