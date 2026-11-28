@@ -23,7 +23,9 @@ else
     dets    = [r(rb), speed(db), angles];
     spec_dB = 20*log10(abs(spec) ./ max(abs(spec), [], 2) + eps);
 end
-
+for i =1:size(dets,1)
+    fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg\n',i,dets(i,1) ,dets(i,2), dets(i,3))
+end
 %% Match each true target to a detection, plot its angle spectrum, print true vs estimated
 Rmax  = p.fs*p.c/(2*p.S);                    % range wraps at Rmax
 v_per = lambda/(2*p.Tc);                     % speed wraps every v_per
