@@ -1,4 +1,7 @@
-function dets = angle_estimation_noisy([rows cols],cube_noisy)
+function dets = angle_estimation_noisy(rb , db,cube_noisy,targets,r,speed)
+Nangle=64;
+P = sum(abs(cube_noisy), 3);
+P_dB = 20*log10(P/max(P(:)));
 [~, order] = sort(rb);
 rb = rb(order);
 db = db(order);
@@ -11,7 +14,7 @@ if isempty(rb)
     spec_dB = zeros(0, Nangle);
 else
     idx  = sub2ind(size(P), rb, db);
-    rd2  = reshape(rd, [], size(rd,3));      % (Ns*Nc) x 4
+    rd2  = reshape(cube_noisy, [], size(cube_noisy,3));      % (Ns*Nc) x 4
     V    = rd2(idx, :);                      % one row per detection: its four antenna values
     spec = fftshift(fft(V, Nangle, 2), 2);   % angle spectrum of each detection
     [~, ia] = max(abs(spec), [], 2);
