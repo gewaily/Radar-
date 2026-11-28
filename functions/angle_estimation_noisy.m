@@ -5,6 +5,8 @@ P_dB = 20*log10(P/max(P(:)));
 [~, order] = sort(rb);
 rb = rb(order);
 db = db(order);
+p = radar_params();
+gate=3;
 
 %% Angle of every detection
 angle_axis = asind(2*(-Nangle/2:Nangle/2-1).'/Nangle);   % column, same sign convention as gen_cube
@@ -20,7 +22,8 @@ else
     [~, ia] = max(abs(spec), [], 2);
     angles  = angle_axis(ia);
     angles  = angles(:);
-    dets    = [r(rb), speed(db), angles];
+    dets    = [r(rb), speed(db).' , angles];
+
     spec_dB = 20*log10(abs(spec) ./ max(abs(spec), [], 2) + eps);
 end
 for i =1:size(dets,1)
@@ -28,7 +31,7 @@ for i =1:size(dets,1)
 end
 %% Match each true target to a detection, plot its angle spectrum, print true vs estimated
 Rmax  = p.fs*p.c/(2*p.S);                    % range wraps at Rmax
-v_per = lambda/(2*p.Tc);                     % speed wraps every v_per
+v_per = p.lambda/(2*p.Tc);                     % speed wraps every v_per
 dR = r(2) - r(1);
 dv = speed(2) - speed(1);
 
@@ -57,6 +60,9 @@ ylabel('Magnitude (dB)');
 title('Angle Estimation');
 if ~isempty(names)
     legend(names);
+end
+xlim([-90 90]);
+ylim([-40 5]);
 end
 xlim([-90 90]);
 ylim([-40 5]);
