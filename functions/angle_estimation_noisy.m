@@ -20,7 +20,7 @@ else
     [~, ia] = max(abs(spec), [], 2);
     angles  = angle_axis(ia);
     angles  = angles(:);
-    dets    = [r(rb), speed(db), angles, P_dB(idx)];
+    dets    = [r(rb), speed(db), angles];
     spec_dB = 20*log10(abs(spec) ./ max(abs(spec), [], 2) + eps);
 end
 
