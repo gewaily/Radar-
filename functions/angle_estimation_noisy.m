@@ -1,7 +1,11 @@
-function dets = angle_estimation_noisy(rb , db,cube_noisy,targets,r,speed)
+function dets = angle_estimation_noisy(row1 , col1 ,row2 , col2 ,row3 , col3 ,row4 , col4 ,cube_noisy,targets,r,speed)
 Nangle=64;
 P = sum(abs(cube_noisy), 3);
 P_dB = 20*log10(P/max(P(:)));
+sz = [256 128];
+mutual = intersect(intersect(sub2ind(sz,row1,col1), sub2ind(sz,row2,col2)), ...
+    intersect(sub2ind(sz,row3,col3), sub2ind(sz,row4,col4)));
+[rb, db] = ind2sub(sz, mutual);
 [~, order] = sort(rb);
 rb = rb(order);
 db = db(order);
@@ -26,41 +30,34 @@ else
 
     spec_dB = 20*log10(abs(spec) ./ max(abs(spec), [], 2) + eps);
 end
-for i =1:size(dets,1)
-    fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg\n',i,dets(i,1) ,dets(i,2), dets(i,3))
+range_th = 1;
+velocity_th = 1;
+unique_targets = zeros(0, 3);
+unique_idx = []; % Tracks original row indices for spec_dB
+
+for i = 1:size(dets, 1)
+    duplicate = false;
+    if ~isempty(unique_targets)
+        range_diff = abs(unique_targets(:,1) - dets(i,1));
+        velocity_diff = abs(unique_targets(:,2) - dets(i,2));
+        if any((range_diff < range_th) & (velocity_diff < velocity_th))
+            duplicate = true;
+        end
+    end
+    if ~duplicate
+        unique_targets = [unique_targets; dets(i,:)];
+        unique_idx = [unique_idx; i];
+    end
 end
-%% Match each true target to a detection, plot its angle spectrum, print true vs estimated
-Rmax  = p.fs*p.c/(2*p.S);                    % range wraps at Rmax
-v_per = p.lambda/(2*p.Tc);                     % speed wraps every v_per
-dR = r(2) - r(1);
-dv = speed(2) - speed(1);
 
 figure;
 hold on;
-grid on;
-names = {};
-for t = 1:size(targets,1)
-    % where this target appears after range and Doppler wrap-around
-    R_alias = mod(targets(t,1), Rmax);
-    v_alias = targets(t,2) - round(targets(t,2)/v_per)*v_per;
-    % nearest detection, distance measured in bins
-    d = hypot((dets(:,1) - R_alias)/dR, (dets(:,2) - v_alias)/dv);
-    [dmin, j] = min(d);
-    if ~isempty(dmin) && dmin <= gate
-        plot(angle_axis, spec_dB(j,:), 'LineWidth', 1.5);
-        names{end+1} = sprintf('Target %d', t);
-        fprintf('Target %d: True Angle = %.1f deg, Estimated Angle = %.1f deg\n', ...
-            t, targets(t,3), dets(j,3));
-    else
-        fprintf('Target %d: True Angle = %.1f deg, not detected\n', t, targets(t,3));
-    end
+for i = 1:size(unique_targets, 1)
+    fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg\n', ...
+        i, unique_targets(i,1), unique_targets(i,2), unique_targets(i,3));
+    plot(angle_axis, spec_dB(unique_idx(i), :), 'LineWidth', 1.5);
 end
 xlabel('Angle (degrees)');
 ylabel('Magnitude (dB)');
 title('Angle Estimation');
-if ~isempty(names)
-    legend(names);
-end
-xlim([-90 90]);
-ylim([-40 5]);
 end
