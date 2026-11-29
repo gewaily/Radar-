@@ -16,7 +16,7 @@ Cube=cat(3,X_doppler1,X_doppler2,X_doppler3 ,X_doppler4);
 RD=(RD1+RD2+RD3+RD4)/4;
 
 unique_targets;
-Amp=row;
+Amp=zeros(size(row));
 for i=1:size(row,2) 
 Amp(i)=  RD(row(i),col(i));
 end
