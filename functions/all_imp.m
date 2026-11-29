@@ -2,7 +2,7 @@ function [A1, X_doppler, row, col, range_axis, velocity_axis,RD]=all_imp(antenna
 p = radar_params();
 SNR=0; %%inf
 
-eps_=rad2deg(1); %%0
+eps_=deg2rad(1); %%0
 g=1.012; %%1
 
 sigma=.01; %%0
