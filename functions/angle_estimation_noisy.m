@@ -1,14 +1,14 @@
-function dets = angle_estimation_noisy(row1 , col1 ,row2 , col2 ,row3 , col3 ,row4 , col4 ,cube_noisy,targets,r,speed)
+function [dets, unique_row,unique_col ,unique_targets] = angle_estimation_noisy(row1 , col1 ,row2 , col2 ,row3 , col3 ,row4 , col4 ,cube_noisy,r,speed)
 Nangle=64;
 P = sum(abs(cube_noisy), 3);
 P_dB = 20*log10(P/max(P(:)));
 sz = [256 128];
 mutual = intersect(intersect(sub2ind(sz,row1,col1), sub2ind(sz,row2,col2)), ...
     intersect(sub2ind(sz,row3,col3), sub2ind(sz,row4,col4)));
-[rb, db] = ind2sub(sz, mutual);
-[~, order] = sort(rb);
-rb = rb(order);
-db = db(order);
+[row, col] = ind2sub(sz, mutual);
+[~, order] = sort(row);
+rb = row(order);
+db = col(order);
 p = radar_params();
 gate=3;
 
@@ -28,13 +28,14 @@ else
     angles  = angles(:);
     dets    = [r(rb), speed(db).' , angles];
 
-    spec_dB = 20*log10(abs(spec) ./ max(abs(spec), [], 2) + eps);
+    spec_dB = 20*log10(abs(spec)  + eps);
 end
 range_th = 1;
 velocity_th = 1;
 unique_targets = zeros(0, 3);
 unique_idx = []; % Tracks original row indices for spec_dB
-
+unique_col=[];
+unique_row=[];
 for i = 1:size(dets, 1)
     duplicate = false;
     if ~isempty(unique_targets)
@@ -47,14 +48,20 @@ for i = 1:size(dets, 1)
     if ~duplicate
         unique_targets = [unique_targets; dets(i,:)];
         unique_idx = [unique_idx; i];
+        [xr,~]=find(r==dets(i,1));
+        if xr~=0 
+           unique_row=[unique_row,xr];
+        end
+
+        [xr,~]=find(speed.'==dets(i,2));
+        if xr~=0 
+            unique_col=[unique_col,xr];
+        end
     end
 end
-
 figure;
 hold on;
 for i = 1:size(unique_targets, 1)
-    fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg\n', ...
-        i, unique_targets(i,1), unique_targets(i,2), unique_targets(i,3));
     plot(angle_axis, spec_dB(unique_idx(i), :), 'LineWidth', 1.5);
 end
 xlabel('Angle (degrees)');
