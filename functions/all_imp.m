@@ -1,8 +1,7 @@
-function [A1, X_doppler, row, col, range_axis, velocity_axis,RD]=all_imp(antenna1,T)
-p = radar_params();
-SNR=0; %%inf
+function [A1, X_doppler, row, col, range_axis, velocity_axis,RD]=all_imp(antenna1,T,p)
+SNR=-2; %%inf
 
-eps_=deg2rad(1); %%0
+eps_=deg2rad(5); %%0
 g=1.012; %%1
 
 sigma=.01; %%0
@@ -29,9 +28,9 @@ alpha = N*(Pfa^(-1/N)-1);
 A1 = imp_IQ_imbalance(X, g, eps_);
 A1 = imp_phase_noise(A1, sigma);
 A1 = imp_adc(A1, n_bits, v_fs);
-A1 = imp_interference(A1, sir_db, S_int, df0);
+A1 = imp_interference(A1, sir_db, S_int, df0,p);
 
-[RD, RD_dB, range_axis, velocity_axis, X_doppler]  = range_doppler(A1);
+[RD, RD_dB, range_axis, velocity_axis, X_doppler]  = range_doppler(A1,p);
 plot_rd(RD_dB, range_axis, velocity_axis);
 RD_power = RD.^2;
 detections = cfar_ca_2d(RD_power, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha);

@@ -9,7 +9,6 @@ mutual = intersect(intersect(sub2ind(sz,row1,col1), sub2ind(sz,row2,col2)), ...
 [~, order] = sort(row);
 rb = row(order);
 db = col(order);
-p = radar_params();
 gate=3;
 
 %% Angle of every detection

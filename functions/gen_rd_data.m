@@ -1,7 +1,7 @@
 %function takes one row for each target & returns a Ns x Nc x Nrx cube 
 % target = [range(m) speed(m/s) angle(degrees)]
-function [x ,antenna1 ,antenna2 ,antenna3 ,antenna4]=gen_rd_data(targets,A)
-p = radar_params();
+function [x ,antenna1 ,antenna2 ,antenna3 ,antenna4]=gen_rd_data(targets,A,p)
+
 %cube
 x = zeros(p.Ns, p.Nc, p.Nrx);
 

@@ -1,9 +1,7 @@
 %function takes the range_doppler cube and the target list, takes the FFT across
 %the antennas at each target's range-Doppler cell, plots the angle spectra and
 %prints true vs estimated angle
-function angle_estimation(X_doppler, range_axis, velocity_axis, targets)
-
-p = radar_params();
+function angle_estimation(X_doppler, range_axis, velocity_axis, targets,p)
 
 lambda = p.c / p.fc;
 

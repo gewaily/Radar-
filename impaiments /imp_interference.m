@@ -1,7 +1,6 @@
-function y = imp_interference(x, sir_db, S_int, df0)
+function y = imp_interference(x, sir_db, S_int, df0,p)
 %Add a cross-chirp interfering radar burst inside ADC window
 %with slope S_int [Hz/s] and initial offset df0 [Hz] at specified SIR [dB]
-p = radar_params();
 
 if nargin < 3 || isempty(sir_db) || isinf(sir_db)
     y = x;
