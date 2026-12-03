@@ -73,4 +73,22 @@ for i=1:size(T,1)
 
 end
 [G_ideal_dB, Gr, Gd, G_total_dB] = fft_gain(hann(p.Nc).', hann(p.Ns)); 
-%%measured_Pfa = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps);
+%%measured_Pfa = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps); %%Old version 
+
+numRuns = 10;
+Pfa_results = zeros(1, numRuns);
+
+for run = 1:numRuns
+    fprintf('\nValidation run %d of %d\n', run, numRuns);
+
+    Pfa_results(run) = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps);
+end
+
+average_Pfa = mean(Pfa_results);
+
+fprintf('\n FINAL PFA RESULTS \n');
+disp('Individual Pfa results:');
+disp(Pfa_results);
+
+fprintf('Average measured Pfa = %.6g\n', average_Pfa);
+fprintf('Design Pfa = %.6g\n', Pfa);
