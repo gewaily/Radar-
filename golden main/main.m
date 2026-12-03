@@ -1,3 +1,6 @@
+addpath('..\Radar--main\functions')
+addpath('..\Radar--main\impairments\')
+
 p = radar_params(1);
 TF=6/5;
 %% [range, speed, angle]
