@@ -14,7 +14,7 @@ dopplerMargin = numTrainingDoppler + numGuardDoppler;
 
 testedCellsPerMap = (numRows - 2*rangeMargin) * (numCols - 2*dopplerMargin);
 
-rng(1);
+rng('shuffle');  % to avoid having same pfa here results will very each time its called then in main shall average values
 
 for k = 1:numMaps
 
