@@ -1,5 +1,5 @@
-function [A1, X_doppler, row, col, range_axis, velocity_axis,RD]=all_imp(antenna1,T,p)
-SNR=-2; %%inf
+function [A1, X_doppler, row, col, range_axis, velocity_axis,RD]=all_imp(antenna1,T,p,SNR_inp,enable_noise,enable_IQ_imbalance,enable_phase_noise,enable_ADC,enable_interference)
+%SNR_inp=-2; %%inf
 
 eps_=deg2rad(5); %%0
 g=1.012; %%1
@@ -23,12 +23,28 @@ N = 144;
 alpha = N*(Pfa^(-1/N)-1);
 
 
-
-[X, noise, signal_power, noise_power] = noise_f(antenna1, SNR);
+if (enable_noise)
+    [X, noise, signal_power, noise_power] = noise_f(antenna1, SNR_inp);
+else 
+   X=antenna1;
+    A1=X;  
+end 
+ 
+if (enable_IQ_imbalance)    
 A1 = imp_IQ_imbalance(X, g, eps_);
+end
+
+if(enable_phase_noise)
 A1 = imp_phase_noise(A1, sigma);
+end
+
+if(enable_ADC)
 A1 = imp_adc(A1, n_bits, v_fs);
+end 
+
+if(enable_interference)
 A1 = imp_interference(A1, sir_db, S_int, df0,p);
+end 
 
 [RD, RD_dB, range_axis, velocity_axis, X_doppler]  = range_doppler(A1,p);
 plot_rd(RD_dB, range_axis, velocity_axis);
@@ -53,7 +69,7 @@ hold on;
 plot(col,row,'ro','MarkerSize',5);
 
 for i=1:size(T,1)
-    [ noise_RD, SNR_RD_dB] = process_signal_noise(X, noise, hann(p.Nc).', hann(p.Ns), 1024, 256, range_axis, velocity_axis, T(i,1), T(i,2),RD);
+    [ noise_RD, SNR_RD_dB] = process_signal_noise( noise, hann(p.Nc).', hann(p.Ns), 1024, 256, range_axis, velocity_axis, T(i,1), T(i,2),RD);
 
 end
 [G_ideal_dB, Gr, Gd, G_total_dB] = fft_gain(hann(p.Nc).', hann(p.Ns)); 
