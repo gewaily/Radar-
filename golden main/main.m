@@ -1,5 +1,6 @@
-addpath('..\Radar--main\functions')
-addpath('..\Radar--main\impairments\')
+addpath('..\functions')
+addpath('..\impairments')
+addpath('..\params')
 
 p = radar_params(1);
 TF=6/5;
