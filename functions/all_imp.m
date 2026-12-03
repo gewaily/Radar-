@@ -1,4 +1,4 @@
-function [A1, X_doppler, row, col, range_axis, velocity_axis,RD]=all_imp(antenna1,T,p,SNR_inp,enable_noise,enable_IQ_imbalance,enable_phase_noise,enable_ADC,enable_interference)
+function [A1, X_doppler, row, col, range_axis, velocity_axis,RD_power]=all_imp(antenna1,T,p,SNR_inp,enable_noise,enable_IQ_imbalance,enable_phase_noise,enable_ADC,enable_interference)
 %SNR_inp=-2; %%inf
 
 eps_=deg2rad(5); %%0
@@ -7,7 +7,7 @@ g=1.012; %%1
 sigma=.01; %%0
 
 n_bits=4;%%inf
-v_fs=1; 
+v_fs = 4*sqrt(mean(abs(antenna1(:)).^2)/2); 
 
 sir_db=0;
 S_int=-p.S;
@@ -73,4 +73,4 @@ for i=1:size(T,1)
 
 end
 [G_ideal_dB, Gr, Gd, G_total_dB] = fft_gain(hann(p.Nc).', hann(p.Ns)); 
-measured_Pfa = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps);
+%%measured_Pfa = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps);

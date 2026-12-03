@@ -1,4 +1,4 @@
-function [ noise_cell_power, SNR_RD_dB] = process_signal_noise(data, noise, window_r, window_d, NFFT_r, NFFT_d, range_axis, velocity_axis, target_range, target_velocity,signal_RD)
+function [ noise_cell_power, SNR_RD_dB] = process_signal_noise(noise, window_r, window_d, NFFT_r, NFFT_d, range_axis, velocity_axis, target_range, target_velocity,signal_RD)
 
 window = window_r.*window_d;
 

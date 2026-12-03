@@ -6,7 +6,10 @@ sz = [256 128];
 mutual = intersect(intersect(sub2ind(sz,row1,col1), sub2ind(sz,row2,col2)), ...
     intersect(sub2ind(sz,row3,col3), sub2ind(sz,row4,col4)));
 [row, col] = ind2sub(sz, mutual);
-[~, order] = sort(row);
+
+P4 = mean(abs(cube_noisy).^2, 3);
+pw = P4(sub2ind(size(P4), row, col));
+[~, order] = sort(pw, 'descend');     
 rb = row(order);
 db = col(order);
 gate=3;

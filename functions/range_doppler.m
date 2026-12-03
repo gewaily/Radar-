@@ -27,8 +27,9 @@ range_axis = (0:p.Ns-1).' * p.fs/p.Ns * p.c/(2*p.S);
 fd_axis = (-p.Nc/2:p.Nc/2-1)/(p.Nc*p.Tc);
 
 velocity_axis = fd_axis * lambda/2;
+G_coh = sum(wr(:)) * sum(wd(:));
 
-RD = abs(X_doppler(:,:,1));
+RD = abs(X_doppler(:,:,1))/G_coh;
 
 RD_dB = 20*log10(RD/max(RD(:)) + eps);
 end
