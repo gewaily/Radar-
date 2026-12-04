@@ -34,8 +34,8 @@ for i = 1:size(unique_targets2, 1)
     sigam_det=(unique_targets2(i,4)* (unique_targets2(i,1).^4))/(C);
 
     V2(i)=unique_targets2(i,2);
-      for j=-5:5
-          for K=-6:6
+      for j=-2:2
+          for K=-3:3
               if abs((V1(i)+2*j*Vmax1)-(V2(i)+2*K*Vmax2))<1; V(i)=V2(i)+2*K*Vmax2; end
           end
       end
