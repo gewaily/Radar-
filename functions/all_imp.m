@@ -26,7 +26,7 @@ if enable_phase_noise
 end
 
 if enable_ADC
-   G=392; %% max amp assuming sigma =100 and R=1
+   G=392*v_fs; %% v_fs*(1/max amp) assuming sigma =100 and R=1
    A1=G*A1;
     A1 = imp_adc(A1, n_bits, v_fs);
     A1=A1/G;
