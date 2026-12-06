@@ -30,6 +30,7 @@ if enable_ADC
    A1=G*A1;
     A1 = imp_adc(A1, n_bits, v_fs);
     A1=A1/G;
+end
 
 if enable_interference
     A1 = imp_interference(A1, sir_db, S_int, df0, p);
