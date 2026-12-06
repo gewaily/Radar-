@@ -2,8 +2,8 @@ function [A1, X_doppler, row, col, range_axis, velocity_axis, RD_power] = all_im
 eps_ = deg2rad(5);
 g = 1.012;
 sigma = 0.01;
-n_bits = 4;
-
+n_bits = 16;
+v_fs = 1;
 sir_db = 0;
 S_int = -p.S;
 df0 = 5000;
@@ -26,9 +26,10 @@ if enable_phase_noise
 end
 
 if enable_ADC
-    v_fs = 4 * sqrt(mean(abs(A1(:)).^2) / 2);
+   G=392; %% max amp assuming sigma =100 and R=1
+   A1=G*A1;
     A1 = imp_adc(A1, n_bits, v_fs);
-end
+    A1=A1/G;
 
 if enable_interference
     A1 = imp_interference(A1, sir_db, S_int, df0, p);
@@ -67,18 +68,18 @@ if ~quiet
     end
     fft_gain(hann(p.Nc).', hann(p.Ns));
 
-    numRuns = 2;
-    Pfa_results = zeros(1, numRuns);
-    for run = 1:numRuns
-        fprintf('\nValidation run %d of %d\n', run, numRuns);
-        Pfa_results(run) = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps, 0, 0, 0, 0, false);
-    end
+    %%numRuns = 2;
+    %%Pfa_results = zeros(1, numRuns);
+    %%for run = 1:numRuns
+        %%fprintf('\nValidation run %d of %d\n', run, numRuns);
+        %%Pfa_results(run) = Detector_noiseonly_pfa(p, noise_power, hann(p.Ns), hann(p.Nc).', 256, 128, numTrainingRange, numGuardRange, numTrainingDoppler, numGuardDoppler, alpha, numMaps, 0, 0, 0, 0, false);
+    %%end
 
-    average_Pfa = mean(Pfa_results);
-    fprintf('\n FINAL PFA RESULTS \n');
-    disp('Individual Pfa results:');
-    disp(Pfa_results);
-    fprintf('Average measured Pfa = %.6g\n', average_Pfa);
-    fprintf('Design Pfa = %.6g\n', Pfa);
+    %%average_Pfa = mean(Pfa_results);
+    %%fprintf('\n FINAL PFA RESULTS \n');
+    %%disp('Individual Pfa results:');
+    %%disp(Pfa_results);
+    %%fprintf('Average measured Pfa = %.6g\n', average_Pfa);
+    %%fprintf('Design Pfa = %.6g\n', Pfa);
 end
 end

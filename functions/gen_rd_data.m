@@ -1,11 +1,9 @@
 %function takes one row for each target & returns a Ns x Nc x Nrx cube 
 % target = [range(m) speed(m/s) angle(degrees)]
-function [x ,antenna1 ,antenna2 ,antenna3 ,antenna4]=gen_rd_data(targets,sigma,p,Pt,Gt,Gr)
+function [x ,antenna1 ,antenna2 ,antenna3 ,antenna4]=gen_rd_data(targets,sigma,p,C)
 
 %cube
 x = zeros(p.Ns, p.Nc, p.Nrx);
-
-C=Pt*Gt*Gr*((p.lambda)^2)/ (((4*pi)^3));
 slow = 0:p.Nc-1;          % row    (1 x Nc)
 fast = (0:p.Ns-1).';      % column (Ns x 1)
 ant = reshape(0:p.Nrx-1, 1, 1, p.Nrx);

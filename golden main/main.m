@@ -5,17 +5,17 @@ addpath('..\params')
 p = radar_params(1);
 TF=6/5;
 %% [range, speed, angle]
-T = [50   35 30          
-    45 25 0];
+T = [50   12 30          
+    45 13 0];
 sigma=[10,1];
 Pt=.1;
 Gt=10;
 Gr=10;
 C=Pt*Gt*Gr*((p.lambda)^2)/ (((4*pi)^3));
-unique_targets1=Frame(T,sigma,radar_params(1),Pt,Gt,Gr);
+unique_targets1=Frame(T,sigma,radar_params(1),C);
 x1=zeros(size(unique_targets1,1),1);
 y1=zeros(size(unique_targets1,1),1);
-V1=zeros(size(unique_targets1,1),1);
+V1=zeros(size(unique_targets1,1)+3,1);
 Vmax1=p.lambda/(4*p.Tc);
 for i = 1:size(unique_targets1, 1)
     sigam_det=(unique_targets1(i,4)* (unique_targets1(i,1).^4))/(C);
@@ -24,10 +24,10 @@ for i = 1:size(unique_targets1, 1)
     V1(i)=unique_targets1(i,2);
    [x1(i),y1(i)]=pol2cart(deg2rad(unique_targets1(i,3)),unique_targets1(i,1));
 end
-unique_targets2=Frame(T,sigma,radar_params(TF),Pt,Gt,Gr);
+unique_targets2=Frame(T,sigma,radar_params(TF),C);
 x2=zeros(size(unique_targets2,1),1);
 y2=zeros(size(unique_targets2,1),1);
-V2=zeros(size(unique_targets2,1),1);
+V2=zeros(size(unique_targets2,1)+3,1);
 V = zeros(size(unique_targets2,1),1);
 Vmax2=p.lambda/(4*TF*p.Tc);
 for i = 1:size(unique_targets2, 1)

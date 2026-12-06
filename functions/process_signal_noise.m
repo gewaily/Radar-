@@ -15,7 +15,8 @@ noise_RD = fft(noise_range_fft,NFFT_d,2);
 noise_RD = fftshift(noise_RD,2);
 
 noise_RD = noise_RD(1:NFFT_r/2,:);
-
+G_coh    = sum(window_r(:)) * sum(window_d(:));
+noise_RD=noise_RD/G_coh;
 
 %% Measured Range-Doppler Cell SNR
 
