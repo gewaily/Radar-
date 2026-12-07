@@ -9,8 +9,8 @@ Gt = 10;
 Gr = 10;
 C = Pt*Gt*Gr*((p1.lambda)^2)/ (((4*pi)^3));
 
-unique_targets1 = Frame(T, sigma, p1, Pt, Gt, Gr, SNR_inp, enable_noise, enable_IQ_imbalance, enable_phase_noise, enable_ADC, enable_interference, quiet);
-unique_targets2 = Frame(T, sigma, p2, Pt, Gt, Gr, SNR_inp, enable_noise, enable_IQ_imbalance, enable_phase_noise, enable_ADC, enable_interference, quiet);
+unique_targets1 = Frame(T, sigma, p1, C, SNR_inp, enable_noise, enable_IQ_imbalance, enable_phase_noise, enable_ADC, enable_interference, quiet);
+unique_targets2 = Frame(T, sigma, p2, C, SNR_inp, enable_noise, enable_IQ_imbalance, enable_phase_noise, enable_ADC, enable_interference, quiet);
 
 x1 = zeros(size(unique_targets1,1),1);
 y1 = zeros(size(unique_targets1,1),1);
