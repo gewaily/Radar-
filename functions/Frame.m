@@ -14,7 +14,7 @@ quiet=0;
 [~, X_doppler3, row3, col3, ~, ~, RD3] = all_imp(antenna3, T, p, SNR_inp, enable_noise, enable_IQ_imbalance, enable_phase_noise, enable_ADC, enable_interference, quiet);
 [~, X_doppler4, row4, col4, range_axis, velocity_axis, RD4] = all_imp(antenna4, T, p, SNR_inp, enable_noise, enable_IQ_imbalance, enable_phase_noise, enable_ADC, enable_interference, quiet);
 Cube = cat(3, X_doppler1, X_doppler2, X_doppler3, X_doppler4);
-[~, row, col, unique_targets] = angle_estimation_noisy(row1, col1, row2, col2, row3, col3, row4, col4, Cube, range_axis, velocity_axis);
+[~, row, col, unique_targets] = angle_estimation_noisy(row1, col1, row2, col2, row3, col3, row4, col4, Cube, range_axis, velocity_axis, ~quiet);
 
 RD = (RD1 + RD2 + RD3 + RD4)/4;
 
