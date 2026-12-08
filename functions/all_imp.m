@@ -7,10 +7,13 @@ v_fs = 1;
 sir_db = 0;
 S_int = -p.S;
 df0 = 5000;
+[Ns, Nc] = size(antenna1);
+clean_data=antenna1;
 
 if enable_noise
     [X, noise, ~, noise_power] = noise_f(antenna1, SNR_inp);
 else
+    noise=zeros(Nc,Ns);
     X = antenna1;
     A1 = X;
 end
@@ -65,7 +68,9 @@ if ~quiet
     plot(col, row, 'ro', 'MarkerSize', 5);
 
     for i = 1:size(T, 1)
-        process_signal_noise(noise, hann(p.Nc).', hann(p.Ns), 1024, 256, range_axis, velocity_axis, T(i,1), T(i,2), RD);
+        process_signal_noise(clean_data, noise, hann(p.Ns), hann(p.Nc), ...
+            p.Ns, p.Nc, range_axis, velocity_axis, T(i,1), T(i,2), p, ...
+            enable_IQ_imbalance, enable_phase_noise, enable_ADC, enable_interference);
     end
     fft_gain(hann(p.Nc).', hann(p.Ns));
 
