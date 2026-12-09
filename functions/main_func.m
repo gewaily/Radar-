@@ -19,7 +19,7 @@ Vmax1 = p1.vmax;
 for i = 1:size(unique_targets1, 1)
     sigam_det = (unique_targets1(i,4)* (unique_targets1(i,1).^4))/(C);
     if ~quiet
-        fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg,Power=%.1f dB, Sigma=%.1f \n', ...
+        fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg,Power=%.3e watt, Sigma=%.1f m^2 \n', ...
             i, unique_targets1(i,1), unique_targets1(i,2), unique_targets1(i,3), unique_targets1(i,4), sigam_det);
     end
    
@@ -61,7 +61,7 @@ for i = 1:size(unique_targets2, 1)
     end
 
     if ~quiet
-        fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg,Power=%.3e Sigma=%.1f\n', ...
+        fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg,Power=%.3e watt Sigma=%.1f m^2\n', ...
             i, unique_targets2(i,1), V(i), unique_targets2(i,3), unique_targets2(i,4), sigam_det);
     end
     x2(i) = unique_targets2(i,1)*sind(unique_targets2(i,3));
