@@ -3,7 +3,7 @@ function det_targets = main_func(T, SNR_inp, enable_noise, enable_IQ_imbalance, 
 TF = 6/5;
 p1 = radar_params(1);
 p2 = radar_params(TF);
-sigma = [10];
+sigma = [10 10 10];
 Pt = .1;
 Gt = 10;
 Gr = 10;
@@ -19,10 +19,12 @@ Vmax1 = p1.vmax;
 for i = 1:size(unique_targets1, 1)
     sigam_det = (unique_targets1(i,4)* (unique_targets1(i,1).^4))/(C);
     if ~quiet
-        fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg,Power=%.3e Sigma=%.1f\n', ...
+        fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg,Power=%.1f dB, Sigma=%.1f \n', ...
             i, unique_targets1(i,1), unique_targets1(i,2), unique_targets1(i,3), unique_targets1(i,4), sigam_det);
     end
-    [x1(i), y1(i)] = pol2cart(deg2rad(unique_targets1(i,3)), unique_targets1(i,1));
+   
+    x1(i) = unique_targets1(i,1)*sind(unique_targets1(i,3));
+    y1(i) = unique_targets1(i,1)*cosd(unique_targets1(i,3));
 end
 
 x2 = zeros(size(unique_targets2,1),1);
@@ -62,15 +64,23 @@ for i = 1:size(unique_targets2, 1)
         fprintf('Target %d: Range = %.1f m, Velocity = %.1f m/s, Estimated Angle = %.1f deg,Power=%.3e Sigma=%.1f\n', ...
             i, unique_targets2(i,1), V(i), unique_targets2(i,3), unique_targets2(i,4), sigam_det);
     end
-    [x2(i), y2(i)] = pol2cart(deg2rad(unique_targets2(i,3)), unique_targets2(i,1));
+    x2(i) = unique_targets2(i,1)*sind(unique_targets2(i,3));
+    y2(i) = unique_targets2(i,1)*cosd(unique_targets2(i,3));
     det_targets(i, :) = [unique_targets2(i,1), V(i), unique_targets2(i,3), unique_targets2(i,4), sigam_det];
 end
 
 if ~quiet
     figure();
-    scatter(x1, y1);
+    grid on;
+    t1 = scatter(x1, y1, 'filled','DisplayName','Frame 1 targets');
     hold on
-    scatter(x2, y2);
+    t2 = scatter(x2, y2, 'filled');
     axis([-100 100 -100 100])
+    rad = fill([-3 3 3 -3], [-2.5 -2.5 2.5 2.5], [0.2 0.2 0.2], 'DisplayName', 'Radar');
+    xlabel( 'x (m)');
+    ylabel( 'y (m)');
+    title('Detected targets', 'Color', 'k');
+    legend([ rad t1 t2], {'Radar', 'Frame 1 targets', 'Frame 2 targets'}, ...
+        'Location', 'best', 'TextColor', 'k', 'Color', 'w');
 end
 end
