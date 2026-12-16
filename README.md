@@ -1,6 +1,8 @@
 https://drive.google.com/drive/folders/1DybowJQaRkj2bvvxcDNHCA0lAQCBj94H 
 
 cmd for simulinl parameter connection %%change to ur path
+
+
 rmpath('C:\Users\basmala\Desktop\Radar--main\simulink blocks') 
 which radar_params -all
 p0 = radar_params(1);
