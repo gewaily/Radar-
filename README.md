@@ -1,6 +1,6 @@
 https://drive.google.com/drive/folders/1DybowJQaRkj2bvvxcDNHCA0lAQCBj94H 
 
-cmd for simulinl parameter connection %%change to ur path
+cmd for simulink parameter connection %%change to ur path
 
 
 addpath('C:\Users\basmala\Desktop\Radar--main\simulink blocks')
